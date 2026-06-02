@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="个人技术博客与项目展示，分享网络技术、弱电系统运维经验。">
+    <title>志刚的技术笔记</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.8;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            text-decoration: none;
+        }
+        .nav-links a {
+            margin-left: 24px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+        .nav-links a:hover { color: #333; }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero {
+            background: #fff;
+            border-radius: 8px;
+            padding: 48px 40px;
+            margin-bottom: 32px;
+            border: 1px solid #e8e8e8;
+        }
+        .hero h1 {
+            font-size: 1.8em;
+            margin-bottom: 12px;
+            color: #222;
+        }
+        .hero p {
+            color: #666;
+            font-size: 1.05em;
+            max-width: 600px;
+        }
+        .posts {
+            display: grid;
+            gap: 20px;
+        }
+        .post-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px 28px;
+            border: 1px solid #e8e8e8;
+            transition: box-shadow 0.2s;
+        }
+        .post-card:hover {
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .post-date {
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 8px;
+        }
+        .post-title {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .post-excerpt {
+            color: #666;
+            font-size: 0.95em;
+        }
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #555;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 6px;
+        }
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            color: #999;
+            font-size: 0.9em;
+            border-top: 1px solid #e8e8e8;
+            margin-top: 48px;
+        }
+        footer a { color: #666; }
+        @media (max-width: 600px) {
+            .hero { padding: 32px 20px; }
+            .hero h1 { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">志刚的技术笔记</a>
+            <div class="nav-links">
+                <a href="/">首页</a>
+                <a href="/about.html">关于</a>
+                <a href="/privacy.html">隐私政策</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>欢迎访问</h1>
+            <p>这里是个人技术博客，主要记录网络运维、弱电系统部署与日常技术实践中的经验与思考，供自己查阅，也与有需要的朋友分享。</p>
+        </div>
+
+        <div class="posts">
+            <div class="post-card">
+                <div class="post-date">2026 年 5 月</div>
+                <div class="post-title">海康威视 iVMS-4200 监控平台日常运维笔记</div>
+                <div class="post-excerpt">记录摄像头离线排查、NVR 配置、报警联动设置等常见问题与解决方案。</div>
+                <div style="margin-top:10px">
+                    <span class="tag">监控</span>
+                    <span class="tag">海康威视</span>
+                    <span class="tag">运维</span>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-date">2026 年 4 月</div>
+                <div class="post-title">景区弱电系统综合布线实践</div>
+                <div class="post-excerpt">从需求分析到施工验收，梳理弱电项目中网络、监控、门禁、广播各系统的布线要点。</div>
+                <div style="margin-top:10px">
+                    <span class="tag">弱电</span>
+                    <span class="tag">综合布线</span>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-date">2026 年 3 月</div>
+                <div class="post-title">企业网络故障排查思路总结</div>
+                <div class="post-excerpt">总结一套通用的网络故障排查流程，从物理层到应用层逐层定位问题。</div>
+                <div style="margin-top:10px">
+                    <span class="tag">网络</span>
+                    <span class="tag">故障排查</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 志刚的技术笔记 · <a href="mailto:pxg1987@qq.com">联系邮箱</a></p>
+    </footer>
+</body>
+</html>

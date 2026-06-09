@@ -3,56 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>关于 - 志刚的技术笔记</title>
+    <title>关于 qqclaw - 微博智能内容助手</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
-        header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0; }
-        nav { max-width: 900px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { font-size: 1.2em; font-weight: 600; color: #333; text-decoration: none; }
-        .nav-links a { margin-left: 24px; color: #666; text-decoration: none; font-size: 0.95em; }
-        .nav-links a:hover { color: #333; }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-        .content { background: #fff; border-radius: 8px; padding: 40px; border: 1px solid #e8e8e8; }
-        .content h1 { font-size: 1.8em; margin-bottom: 24px; color: #222; }
-        .content h2 { font-size: 1.2em; margin-top: 32px; margin-bottom: 12px; color: #333; }
-        .content p { color: #555; margin-bottom: 16px; }
-        .content ul { color: #555; padding-left: 20px; margin-bottom: 16px; }
-        .content li { margin-bottom: 8px; }
-        footer { text-align: center; padding: 32px 20px; color: #999; font-size: 0.9em; border-top: 1px solid #e8e8e8; margin-top: 48px; }
-        a { color: #666; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.8;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        h1 { color: #222; margin-bottom: 16px; font-size: 1.6em; }
+        h2 { color: #333; margin: 24px 0 12px; font-size: 1.2em; border-left: 3px solid #E6162D; padding-left: 12px; }
+        p { color: #555; margin-bottom: 10px; }
+        ul, ol { padding-left: 24px; color: #555; margin-bottom: 12px; }
+        li { margin-bottom: 6px; }
+        a { color: #E6162D; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .highlight { background: #FFF3E0; padding: 16px; border-radius: 6px; border-left: 4px solid #FF9800; margin: 16px 0; }
+        .api-list { background: #f9f9f9; padding: 16px; border-radius: 6px; font-family: monospace; font-size: 0.9em; }
+        footer { text-align: center; padding: 24px; color: #999; font-size: 0.85em; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #E6162D; }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="/" class="logo">志刚的技术笔记</a>
-            <div class="nav-links">
-                <a href="/">首页</a>
-                <a href="/about.html">关于</a>
-                <a href="/privacy.html">隐私政策</a>
-            </div>
-        </nav>
-    </header>
     <div class="container">
-        <div class="content">
-            <h1>关于本站</h1>
-            <p>本站是个人技术博客，主要记录网络运维、弱电系统部署与日常工作中的技术实践与思考。</p>
+        <a href="/" class="back-link">← 返回首页</a>
+        
+        <div class="card">
+            <h1>关于 qqclaw</h1>
+            <p><strong>qqclaw（微博智能内容助手）</strong>是一款基于<strong>微博开放平台 API</strong> 构建的第三方 Web 应用程序。</p>
+            
+            <div class="highlight">
+                <strong>本应用与微博开放平台的关联：</strong>
+                <br>qqclaw 通过微博开放平台提供的标准 API 接口实现以下核心功能：
+                <ul style="margin-top: 8px;">
+                    <li>OAuth2.0 用户授权登录</li>
+                    <li>微博内容读取与发布</li>
+                    <li>用户信息获取</li>
+                    <li>互动数据统计与分析</li>
+                </ul>
+            </div>
+        </div>
 
-            <h2>主要内容</h2>
+        <div class="card">
+            <h2>应用功能详解</h2>
+            
+            <h3>1. 微博 OAuth 授权登录</h3>
+            <p>本应用使用微博开放平台的 OAuth2.0 协议实现用户身份验证。用户点击"微博登录"后：</p>
+            <ol>
+                <li>跳转至微博官方授权页面</li>
+                <li>用户确认授权后，微博返回授权码（code）</li>
+                <li>服务端使用授权码换取访问令牌（access_token）</li>
+                <li>使用 access_token 调用微博 API 获取用户信息并完成登录</li>
+            </ol>
+
+            <h3>2. 内容发布与管理</h3>
+            <p>通过微博开放平台的 statuses 接口系列，支持：</p>
             <ul>
-                <li>网络系统维护与故障排查</li>
-                <li>视频监控系统（海康威视平台）运维经验</li>
-                <li>弱电系统（门禁、广播、综合布线）施工与调试</li>
-                <li>日常技术问题的解决方案记录</li>
+                <li>发布新微博（文字、图片、视频）</li>
+                <li>转发、评论微博</li>
+                <li>管理已发布的微博内容</li>
             </ul>
 
-            <h2>联系方式</h2>
-            <p>邮箱：<a href="mailto:pxg1987@qq.com">pxg1987@qq.com</a></p>
+            <h3>3. 数据分析与洞察</h3>
+            <p>通过微博开放平台的数据接口，提供：</p>
+            <ul>
+                <li>粉丝增长趋势分析</li>
+                <li>微博互动数据统计（转发/评论/点赞数）</li>
+                <li>内容传播效果评估</li>
+            </ul>
+
+            <div class="api-list">
+                <strong>使用的微博 API 接口：</strong><br>
+                - OAuth2/authorize (用户授权)<br>
+                - OAuth2/access_token (获取令牌)<br>
+                - users/show (获取用户信息)<br>
+                - statuses/update (发布微博)<br>
+                - statuses/user_timeline (获取微博列表)<br>
+                - statuses/show (获取单条微博详情)
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>开发者信息</h2>
+            <p><strong>开发者：</strong>彭志刚</p>
+            <p><strong>联系邮箱：</strong><a href="mailto:pxg1987@qq.com">pxg1987@qq.com</a></p>
+            <p><strong>应用类型：</strong>普通网页应用</p>
+            <p><strong>技术栈：</strong>HTML/CSS/JavaScript + 微博开放平台 RESTful API</p>
+            <p><strong>部署平台：</strong>GitHub Pages</p>
+        </div>
+
+        <div class="card">
+            <h2>相关链接</h2>
+            <ul>
+                <li><a href="https://open.weibo.com/" target="_blank">微博开放平台官网</a></li>
+                <li><a href="/privacy.html" target="_blank">隐私政策</a></li>
+                <li><a href="/" target="_blank">应用首页</a></li>
+            </ul>
         </div>
     </div>
+
     <footer>
-        <p>© 2026 志刚的技术笔记 · <a href="mailto:pxg1987@qq.com">联系邮箱</a></p>
+        <p>&copy; 2026 qqclaw · 基于 <a href="https://open.weibo.com/" target="_blank">微博开放平台</a> 构建</p>
     </footer>
 </body>
 </html>
